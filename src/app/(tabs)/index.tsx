@@ -1,6 +1,6 @@
 import VideoViewer from '@/components/video_viewer/video_viewer';
 import { Stack } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function Tab() {
   return(
@@ -28,14 +28,16 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 26,
-    fontWeight: 'bold'
+    marginBottom: 10,
+    fontWeight: 'bold',
+    fontFamily: "AzenaPremier",
   },
   container: {
     paddingHorizontal: 10,
     padding: 15,
     margin: 10,
     borderColor: '#000000',
-    borderWidth: 7
+    borderWidth: 5
   }
 })
 

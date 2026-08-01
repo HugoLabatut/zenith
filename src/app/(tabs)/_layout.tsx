@@ -5,19 +5,26 @@ export default function TabLayout() {
     return (
         <Tabs 
             screenOptions={{ 
-                tabBarActiveTintColor: 'red', headerShown: false,
+                tabBarActiveTintColor: 'red', headerShown: true,
                 tabBarStyle: {
                     backgroundColor: '#FFFFFF',
                     borderTopColor: '#000000',
-                    borderTopWidth: 7
+                    borderTopWidth: 5,
+                },
+                animation: 'shift',
+                transitionSpec: {
+                    animation: 'timing',
+                    config: {
+                        duration: 250
+                    }
                 }
             }}
         >
             <Tabs.Screen
                 name="index"
                 options={{
-                    title: 'Accueil',
-                    tabBarIcon: ({ color }) => <FontAwesome size={20} name="home" color={color} />
+                    title: 'zén!th',
+                    tabBarIcon: ({ color }) => <FontAwesome size={20} name="tv" color={color} />
                 }}
             />
             <Tabs.Screen

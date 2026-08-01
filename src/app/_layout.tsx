@@ -1,5 +1,10 @@
 import { Stack } from "expo-router";
 import { View, Image } from 'react-native';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from 'react';
+
+SplashScreen.preventAutoHideAsync();
 
 function LogoTitle() {
   return (
@@ -7,8 +12,21 @@ function LogoTitle() {
   );
 }
 
-
 export default function RootLayout() {
+  const [loaded] = useFonts({
+    AzenaPremier: require("@/assets/fonts/AzenaPremierVF.ttf"),
+  });
+
+  useEffect(() => {
+    if (loaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [loaded]);
+
+  if (!loaded) {
+    return null;
+  }
+
   return (
     <Stack
       screenOptions={{
@@ -17,7 +35,7 @@ export default function RootLayout() {
             style={{
               flex: 1,
               backgroundColor: "#F51010",
-              borderBottomWidth: 7,
+              borderBottomWidth: 5,
               borderBottomColor: "#000000",
             }}
           />
@@ -26,10 +44,11 @@ export default function RootLayout() {
         headerTitleAlign: 'center',
         headerTitleStyle: {
           fontWeight: 'bold',
+          fontFamily: 'AzenaPremier'
         }
       }}
     >
-      <Stack.Screen name="(tabs)" options={{ headerTitle: () => <LogoTitle /> }}/>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }}/>
     </Stack>
   );
 }

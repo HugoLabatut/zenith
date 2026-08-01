@@ -6,7 +6,6 @@ const videoSource = 'http://live.azenagroup.com:8670/zenith/index.m3u8';
 export default function VideoViewer() {
     const player = useVideoPlayer(videoSource, player => {
         player.loop = true;
-        player.play();
     });
 
     return(
@@ -32,6 +31,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: 26,
+        fontFamily: "AzenaPremier",
         alignItems: 'flex-start',
         fontWeight: 'bold'
     }
