@@ -8,10 +8,11 @@
     "scheme": "zenith",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/azena_darwin.icon",
       "bundleIdentifier": "com.azenagroup.darwin",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIBackgroundModes": ["audio"]
       }
     },
     "android": {
@@ -44,8 +45,19 @@
           "imageWidth": 76
         }
       ],
-      "expo-video",
-      "expo-audio",
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": true,
+          "supportsPictureInPicture": true
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true,
+        }
+      ],
       "expo-asset"
     ],
     "experiments": {

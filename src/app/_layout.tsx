@@ -42,6 +42,7 @@ export default function RootLayout() {
         ),
         headerTintColor: '#FFF',
         headerTitleAlign: 'center',
+        headerShadowVisible: true,
         headerTitleStyle: {
           fontWeight: 'bold',
           fontFamily: 'AzenaPremier'

@@ -1,9 +1,9 @@
-import { useAudioPlayer } from 'expo-audio';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { type AudioMetadata, setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { useEffect, useMemo, useState } from 'react';
-import { Button, Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import formatTime from './radio_player_helper';
 import RadioPlayerRepository from './radio_player_repository';
-
-const audioSource = { uri: 'https://radio.azenagroup.com/listen/club21/radio.mp3' };
 
 type StationData = {
     station: {
@@ -18,15 +18,16 @@ type StationData = {
             art: string | null;
         };
     };
+    playing_next: {
+        song: {
+            artist: string;
+            title: string;
+        }
+    }
 };
 
-function formatTime(seconds: number): string {
-    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-    const s = (seconds % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
-}
-
 export default function RadioPlayer() {
+    const audioSource = { uri: 'https://radio.azenagroup.com/listen/club21/radio.mp3' };
     const player = useAudioPlayer(audioSource);
     const radio = useMemo(() => new RadioPlayerRepository(), []);
     const [station, setStation] = useState<StationData | null>(null);
@@ -53,12 +54,39 @@ export default function RadioPlayer() {
             setElapsed(prev => prev + 1);
         }, 1000);
 
+        setAudioModeAsync({
+            playsInSilentMode: true,
+            shouldPlayInBackground: true,
+            interruptionMode: 'doNotMix'
+        });
+
         return () => {
             isMounted = false;
             clearInterval(fetchId);
             clearInterval(tickId);
         };
     }, [radio]);
+
+    const handlePlay = () => {
+        const metadata: AudioMetadata = {
+            title: station?.now_playing.song.title ?? '',
+            artist: station?.now_playing.song.artist ?? ''
+        };
+
+        try {
+            if (station?.now_playing.song.art) {
+                metadata.artworkUrl = new URL(station.now_playing.song.art).toString();
+            }
+        } catch {}
+
+        player.setActiveForLockScreen(true, metadata, { isLiveStream: true });
+        player.play();
+    }
+
+    const handleStop = () => {
+        player.pause();
+        player.setActiveForLockScreen(false);
+    }
 
     if (loading) {
         return(
@@ -78,11 +106,11 @@ export default function RadioPlayer() {
 
     const togglePlayback = () => {
          if (isPlaying) {
-            player.pause();
+            handleStop();
             setIsPlaying(false);
         } else {
             player.replace(audioSource);
-            player.play();
+            handlePlay();
             setIsPlaying(true);
         }
     }
@@ -99,8 +127,17 @@ export default function RadioPlayer() {
             <Text style={styles.progress}>
                 {formatTime(elapsed)} - {formatTime(station.now_playing.duration)}
             </Text>
+            <Text style={styles.nextTitle} numberOfLines={2}>
+                A suivre : {station.playing_next.song.artist} - {station.playing_next.song.title}
+            </Text>
             <View style={styles.buttons}>
-                <Button title={isPlaying ? "Pause" : "Ecouter"} onPress={togglePlayback} />
+                <Pressable style={styles.buttons} onPress={togglePlayback}>
+                    {isPlaying ? (
+                        <FontAwesome size={20} name="pause" color="white" />
+                    ) : (
+                        <FontAwesome size={20} name="play" color="white" />
+                    )}
+                </Pressable>
             </View>
         </View>
     )
@@ -109,6 +146,7 @@ export default function RadioPlayer() {
 const styles = StyleSheet.create({
     radioContainer: {
         alignItems: 'center',
+        marginBottom: 5
     },
     cover: {
         width: 200,
@@ -123,12 +161,22 @@ const styles = StyleSheet.create({
     progress: {
         fontSize: 14,
         color: '#666',
-        marginBottom: 12,
+        marginBottom: 8,
+    },
+    nextTitle: {
+        fontSize: 11,
+        color: '#666',
+        marginBottom: 8,
+        textAlign: 'center',
     },
     buttons: {
         flexDirection: 'row',
         gap: 10,
-    }
+        padding: 5,
+        backgroundColor: 'lightblue',
+        borderRadius: 20
+    },
 });
+
 
 

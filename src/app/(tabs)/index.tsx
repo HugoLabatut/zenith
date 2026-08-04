@@ -1,11 +1,28 @@
 import VideoViewer from '@/components/video_viewer/video_viewer';
 import { Stack } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function Tab() {
   return(
-    <>
-      <Stack.Screen />
+    <ScrollView>
+      <Stack.Screen 
+        options={{
+          headerShadowVisible: false,
+          headerTintColor: '#FFFFFF',
+          headerTitleStyle: { color: '#FFFFFF'},
+          headerTitle: () => <Image source={require('@/assets/images/znth-logo.png')} style={styles.image} />,
+          headerBackground: () => (
+            <View 
+              style={{
+                flex: 1,
+                backgroundColor: '#F51010',
+                borderBottomColor: '000000',
+                borderBottomWidth: 5
+              }}
+            />
+          ),
+        }}
+      />
       <View style={styles.container}>
         <Text style={styles.title}>Regarder zén!th</Text>
         <VideoViewer />
@@ -17,7 +34,7 @@ export default function Tab() {
       <View style={styles.container}>
         <Text>Insérer la pub ici.</Text>
       </View>
-    </>
+    </ScrollView>
   );
 }
 
@@ -25,6 +42,7 @@ const styles = StyleSheet.create({
   image: {
     width: 60,
     height: 39,
+    marginBottom: 15
   },
   title: {
     fontSize: 26,

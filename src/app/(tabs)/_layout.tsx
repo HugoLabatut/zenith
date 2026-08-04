@@ -5,17 +5,19 @@ export default function TabLayout() {
     return (
         <Tabs 
             screenOptions={{ 
-                tabBarActiveTintColor: 'red', headerShown: true,
+                tabBarActiveTintColor: 'orange', headerShown: true,
+                tabBarInactiveTintColor: 'lightblue',
                 tabBarStyle: {
                     backgroundColor: '#FFFFFF',
-                    borderTopColor: '#000000',
-                    borderTopWidth: 5,
+                    shadowColor: '#666666',
+                    shadowRadius: 10,
+                    shadowOpacity: 0.3
                 },
                 animation: 'shift',
                 transitionSpec: {
                     animation: 'timing',
                     config: {
-                        duration: 250
+                        duration: 200
                     }
                 }
             }}
@@ -25,13 +27,6 @@ export default function TabLayout() {
                 options={{
                     title: 'zén!th',
                     tabBarIcon: ({ color }) => <FontAwesome size={20} name="tv" color={color} />
-                }}
-            />
-            <Tabs.Screen
-                name="program"
-                options={{
-                    title: 'Programmes',
-                    tabBarIcon: ({ color }) => <FontAwesome size={20} name="list" color={color} />
                 }}
             />
             <Tabs.Screen
