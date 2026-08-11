@@ -1,3 +1,4 @@
+import BlogData from '@/components/blog_data/blog_data';
 import VideoViewer from '@/components/video_viewer/video_viewer';
 import { Stack } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -28,11 +29,11 @@ export default function Tab() {
         <VideoViewer />
       </View>
       <View style={styles.container}>
-        <Text style={styles.title}>Dernières news</Text>
-        <Text>Flux du blog ici.</Text>
+        <Text>Publicité.</Text>
       </View>
       <View style={styles.container}>
-        <Text>Insérer la pub ici.</Text>
+        <Text style={styles.title}>Dernières news</Text>
+        <BlogData />
       </View>
     </ScrollView>
   );
@@ -47,8 +48,8 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     marginBottom: 10,
-    fontWeight: 'bold',
-    fontFamily: "AzenaPremier",
+    fontWeight: "700",
+    fontFamily: "AzenaPremierBold",
   },
   container: {
     paddingHorizontal: 10,

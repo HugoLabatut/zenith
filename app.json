@@ -2,7 +2,7 @@
   "expo": {
     "name": "Azéna",
     "slug": "azena",
-    "version": "1.0.0",
+    "version": "0.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "zenith",
@@ -12,7 +12,9 @@
       "bundleIdentifier": "com.azenagroup.darwin",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "UIBackgroundModes": ["audio"]
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -40,7 +42,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#FFFFFF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
@@ -55,20 +57,20 @@
       [
         "expo-audio",
         {
-          "enableBackgroundPlayback": true,
+          "enableBackgroundPlayback": true
         }
       ],
       "expo-asset"
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
+      "typedRoutes": true
     },
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "fa288850-14a7-4a3b-8ea3-54f0e0ddb0a7"
+        "projectId": "e632f0bb-c8a9-48a0-819a-96aa41190d4d"
       }
-    }
+    },
+    "owner": "azena-group"
   }
 }

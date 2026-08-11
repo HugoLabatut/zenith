@@ -1,9 +1,10 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { type AudioMetadata, setAudioModeAsync, useAudioPlayer } from 'expo-audio';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import formatTime from './radio_player_helper';
 import RadioPlayerRepository from './radio_player_repository';
+import { useFocusEffect } from 'expo-router';
 
 type StationData = {
     station: {
@@ -27,6 +28,7 @@ type StationData = {
 };
 
 export default function RadioPlayer() {
+
     const audioSource = { uri: 'https://radio.azenagroup.com/listen/club21/radio.mp3' };
     const player = useAudioPlayer(audioSource);
     const radio = useMemo(() => new RadioPlayerRepository(), []);
@@ -34,6 +36,28 @@ export default function RadioPlayer() {
     const [loading, setLoading] = useState(true);
     const [elapsed, setElapsed] = useState(0);
     const [isPlaying, setIsPlaying] = useState(false);
+
+    const handlePlay = () => {
+        const metadata: AudioMetadata = {
+            title: 'La radio de l‘été toute l‘année.',
+            artist: 'Club21'
+        };
+
+        try {
+            if (station?.now_playing.song.art) {
+                metadata.artworkUrl = new URL(station.now_playing.song.art).toString();
+            }
+        } catch {}
+
+        player.setActiveForLockScreen(true, metadata, { isLiveStream: true });
+        player.play();
+    }
+
+    const handleStop = useCallback(() => {
+        player.pause();
+        player.setActiveForLockScreen(false);
+        setIsPlaying(false);
+    }, [player]);
 
     useEffect(() => {
         let isMounted = true;
@@ -64,29 +88,17 @@ export default function RadioPlayer() {
             isMounted = false;
             clearInterval(fetchId);
             clearInterval(tickId);
+            handleStop();
         };
     }, [radio]);
 
-    const handlePlay = () => {
-        const metadata: AudioMetadata = {
-            title: station?.now_playing.song.title ?? '',
-            artist: station?.now_playing.song.artist ?? ''
-        };
-
-        try {
-            if (station?.now_playing.song.art) {
-                metadata.artworkUrl = new URL(station.now_playing.song.art).toString();
-            }
-        } catch {}
-
-        player.setActiveForLockScreen(true, metadata, { isLiveStream: true });
-        player.play();
-    }
-
-    const handleStop = () => {
-        player.pause();
-        player.setActiveForLockScreen(false);
-    }
+    useFocusEffect(
+        useCallback(() => {
+            return() => {
+                handleStop();
+            };
+        }, [handleStop])
+    )
 
     if (loading) {
         return(
@@ -177,6 +189,5 @@ const styles = StyleSheet.create({
         borderRadius: 20
     },
 });
-
 
 

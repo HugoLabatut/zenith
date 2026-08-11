@@ -15,6 +15,7 @@ function LogoTitle() {
 export default function RootLayout() {
   const [loaded] = useFonts({
     AzenaPremier: require("@/assets/fonts/AzenaPremierVF.ttf"),
+    AzenaPremierBold: require("@/assets/fonts/AzenaPremier-Bold.otf")
   });
 
   useEffect(() => {

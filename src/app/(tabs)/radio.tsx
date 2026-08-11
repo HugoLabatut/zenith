@@ -25,7 +25,7 @@ export default function Tab() {
             </View>
             <View style={styles.container}>
               <Text style={styles.title}>CETTE PUBLICITÉ EST UNE SOURCE DE REVENUES POUR NOUS</Text>
-              <Text>Insérer la pub ici.</Text>
+              <Text>Publicité.</Text>
             </View>
             <View style={styles.container}>
               <Text style={styles.title}>TITRES RÉCENTS</Text>
