@@ -39,8 +39,8 @@ export default function RadioPlayer() {
 
     const handlePlay = () => {
         const metadata: AudioMetadata = {
-            title: 'La radio de l‘été toute l‘année.',
-            artist: 'Club21'
+            title: 'Club 21',
+            artist: 'La radio de l‘été toute l‘année.'
         };
 
         try {
@@ -158,7 +158,8 @@ export default function RadioPlayer() {
 const styles = StyleSheet.create({
     radioContainer: {
         alignItems: 'center',
-        marginBottom: 5
+        marginBottom: 5,
+        padding: 5
     },
     cover: {
         width: 200,

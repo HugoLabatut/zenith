@@ -21,7 +21,7 @@ export default function BlogData() {
                     <Text style={styles.date}>Publié le {formatPubDate(item.pubDate)}</Text>
                     <Text style={styles.desc}>{item.description}</Text>
                     <Pressable
-                        style={styles.button}
+                        style={({pressed}) => [styles.button, pressed && styles.buttonPressed]}
                         onPress={() => {
                             if (/^https?:\/\//.test(item.link)) {
                                 Linking.openURL(item.link).catch((e) => {
@@ -69,6 +69,9 @@ const styles = StyleSheet.create({
         padding: 1,
         margin: 1,
         backgroundColor: '#F51010'
+    },
+    buttonPressed: {
+        backgroundColor: '#9c0b0b'
     },
     buttonText: {
         textAlign: 'center',

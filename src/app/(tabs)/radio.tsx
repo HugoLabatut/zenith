@@ -1,41 +1,47 @@
 import RadioPlayer from '@/components/radio_player/radio_player';
 import RadioPreviousTitles from '@/components/radio_player/radio_previous_titles';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { StyleSheet, Text, Image, View, ScrollView } from 'react-native';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
+import { ScrollView, Image, SafeAreaView, StyleSheet, Text, View, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export default function Tab() {
-    const router = useRouter();
-    const params = useLocalSearchParams();
+export default function Radio() {
+    const insets = useSafeAreaInsets();
 
     return(
-        <ScrollView>
-            <Stack.Screen 
-            options={{
-              headerStyle: { 
-                backgroundColor: '#F95195'
-              },
-              headerTintColor: '#FFFFFF',
-              headerTitleStyle: { color: '#FFFFFF'},
-              headerTitle: () => <Image source={require('@/assets/images/club21_logo.png')} style={styles.image} />
-            }}
-            />
-            <View style={styles.container}>
-              <Text style={styles.title}>ÉCOUTER CLUB 21</Text>
-              <RadioPlayer />
-            </View>
-            <View style={styles.container}>
-              <Text style={styles.title}>CETTE PUBLICITÉ EST UNE SOURCE DE REVENUES POUR NOUS</Text>
-              <Text>Publicité.</Text>
-            </View>
-            <View style={styles.container}>
-              <Text style={styles.title}>TITRES RÉCENTS</Text>
-              <RadioPreviousTitles />
-            </View>
+        <ScrollView 
+          style={styles.container}
+          contentContainerStyle={{
+              paddingTop: Platform.OS === 'android'
+                  ? insets.top
+                  : 0,
+          }}
+        >
+          <Text style={styles.pageTitle}>Club 21</Text>
+          <View style={styles.block}>
+            <Text style={styles.title}>ÉCOUTER CLUB 21</Text>
+            <RadioPlayer />
+          </View>
+          <View style={styles.block}>
+            <Text style={styles.title}>CETTE PUBLICITÉ EST UNE SOURCE DE REVENUES POUR NOUS</Text>
+            <Text>Publicité.</Text>
+          </View>
+          <View style={styles.block}>
+            <Text style={styles.title}>TITRES RÉCENTS</Text>
+            <RadioPreviousTitles />
+          </View>
         </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
+  pageTitle: {
+    fontSize: 26,
+    fontFamily: "AzenaPremierBold",
+    marginBottom: 5
+  },
+  container: {
+    padding: 10,
+  },
   image: {
     width: 63,
     height: 39,
@@ -53,10 +59,10 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: "Arial"
   },
-  container: {
+  block: {
     paddingHorizontal: 1,
     padding: 1,
-    margin: 10,
+    marginBottom: 10,
     borderColor: '#6a6969',
     borderWidth: 1
   }
