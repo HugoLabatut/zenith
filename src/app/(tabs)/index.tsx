@@ -1,4 +1,5 @@
 import BlogData from '@/components/blog_data/blog_data';
+import ScheduleData from '@/components/schedule_data/schedule_data';
 import VideoViewer from '@/components/video_viewer/video_viewer';
 import { Stack } from 'expo-router';
 import { Image, ScrollView, StyleSheet, Text, View, Platform } from 'react-native';
@@ -27,6 +28,10 @@ export default function Index() {
       <View style={styles.block}>
         <Text style={styles.title}>Dernières news</Text>
         <BlogData />
+      </View>
+      <View style={styles.block}>
+        <Text style={styles.title}>Programmes</Text>
+        <ScheduleData />
       </View>
     </ScrollView>
   );

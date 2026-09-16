@@ -83,6 +83,9 @@ export default function Partners() {
     return(
         <ScrollView 
             style={styles.container}
+            contentContainerStyle={{
+                paddingBottom: insets.bottom + 20,
+            }}
         >
             <Stack.Screen 
                 options={{
@@ -167,7 +170,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         height: 100,
         width: 100,
-        padding: 3,
+        padding: 5,
         backgroundColor: '#fff',
         resizeMode: 'contain'
     },

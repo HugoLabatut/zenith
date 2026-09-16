@@ -1,4 +1,4 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { FontAwesome } from '@expo/vector-icons';
 import { type AudioMetadata, setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -190,5 +190,4 @@ const styles = StyleSheet.create({
         borderRadius: 20
     },
 });
-
 
